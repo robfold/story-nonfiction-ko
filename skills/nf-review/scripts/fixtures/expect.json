@@ -1,0 +1,19 @@
+{
+  "checkers": [
+    {
+      "checker": "scan-chapter.mjs",
+      "cases": [
+        { "name": "금지어·연구 소개 한도·같은 끝 모양", "args": ["--rules", "fixtures/rules.json", "fixtures/ch-a.md", "fixtures/ch-b.md"], "planted": { "R-FORBID": 1, "R-LIMIT": 1, "R-SAME-END": 1 }, "exit": 1 },
+        { "name": "맞는 장", "args": ["--rules", "fixtures/rules.json", "fixtures/ch-good.md"], "clean": "all", "exit": 0 }
+      ]
+    },
+    {
+      "checker": "check-report.mjs",
+      "cases": [
+        { "name": "맞는 보고서", "args": ["fixtures/good-report.md"], "clean": "all", "exit": 0 },
+        { "name": "점수·흐린 위치·원문 없음·고칠 방향 없음", "args": ["fixtures/bad-report.md"], "planted": { "V-SCORE": 3, "V-LOC": 1, "V-QUOTE": 1, "V-FIELD": 1, "A-SCOPE": 1 }, "exit": 1 },
+        { "name": "찾은 것이 없는 보고서", "args": ["fixtures/bad-report-empty.md"], "planted": { "V-EMPTY": 1 }, "exit": 1 }
+      ]
+    }
+  ]
+}

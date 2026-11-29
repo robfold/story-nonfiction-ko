@@ -1,0 +1,11 @@
+{
+  "book": "시험용 책",
+  "bodyEndHeading": "이 장의 근거",
+  "forbidden": [
+    { "id": "T-INSULT", "pattern": "찐따|호구|루저", "label": "독자 비하어", "source": "시험용 집필 기준 「금지」" }
+  ],
+  "limits": [
+    { "id": "T-STUDY", "pattern": "연구가 있다|연구에서|실험에서|조사에서", "max": 2, "label": "본문 연구 소개", "source": "시험용 집필 기준 「문체」" }
+  ],
+  "chapterChars": { "min": 50, "max": 2000, "countSpaces": true }
+}

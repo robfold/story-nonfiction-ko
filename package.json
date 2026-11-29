@@ -1,0 +1,14 @@
+{
+  "name": "story-nonfiction-ko",
+  "version": "0.1.0",
+  "private": true,
+  "description": "한국어 비소설 판매용 원고 도구: 훑기·해부, 시원한 순간 설계·집필, AI 티 빼기, 독자 심사",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "test": "node scripts/selftest.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

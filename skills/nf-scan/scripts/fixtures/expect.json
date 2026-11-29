@@ -1,0 +1,8 @@
+{
+  "checker": "check-card.mjs",
+  "cases": [
+    { "name": "맞는 카드", "args": ["fixtures/good-card.md"], "clean": "all", "exit": 0 },
+    { "name": "틀린 카드(무단 업로드 출처·날짜 빔·위치 빔·칸 빔·칸 누락·긴 인용·소문 판매 근거)", "args": ["fixtures/bad-card.md"], "planted": { "C-SOURCE": 1, "C-EMPTY": 3, "C-LOC": 1, "C-QUOTE": 1, "C-SOLD": 1, "A-NOT-MOVE": 1 }, "exit": 1 }
+  ],
+  "sync": { "kind": "first-column", "list": ["cells"], "doc": "../references/anatomy-card.md", "heading": "칸" }
+}

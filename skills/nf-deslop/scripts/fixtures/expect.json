@@ -1,0 +1,28 @@
+{
+  "checker": "check-ko-ai.mjs",
+  "cases": [
+    { "name": "마무리 표지", "args": ["fixtures/bad/KO-CONCLUDE.md"], "planted": { "KO-CONCLUDE": 1 }, "exit": 1 },
+    { "name": "단순히 ~가 아니라", "args": ["fixtures/bad/KO-SIMPLY-NOT.md"], "planted": { "KO-SIMPLY-NOT": 1 }, "exit": 1 },
+    { "name": "~것이 중요하다", "args": ["fixtures/bad/KO-IMPORTANT.md"], "planted": { "KO-IMPORTANT": 1 }, "exit": 1 },
+    { "name": "빈 강조", "args": ["fixtures/bad/KO-EMPTY-EMPHASIS.md"], "planted": { "KO-EMPTY-EMPHASIS": 1 }, "exit": 1 },
+    { "name": "교훈 맺음", "args": ["fixtures/bad/KO-MORAL-END.md"], "planted": { "KO-MORAL-END": 1 }, "exit": 1 },
+    { "name": "같은 문장 두 번", "args": ["fixtures/bad/KO-DUP-SENT.md"], "planted": { "KO-DUP-SENT": 1 }, "exit": 1 },
+    { "name": "아니라 밀도", "args": ["fixtures/bad/KO-NOT-BUT.md"], "planted": { "KO-NOT-BUT": 1 }, "exit": 0 },
+    { "name": "판박이 셋 나열(그리고형·하며형)", "args": ["fixtures/bad/KO-TRIAD.md"], "planted": { "KO-TRIAD": 2 }, "exit": 0 },
+    { "name": "같은 끝맺음", "args": ["fixtures/bad/KO-ENDING-RUN.md"], "planted": { "KO-ENDING-RUN": 1 }, "exit": 0 },
+    { "name": "같은 첫 어절", "args": ["fixtures/bad/KO-OPENER-RUN.md"], "planted": { "KO-OPENER-RUN": 1 }, "exit": 0 },
+    { "name": "문단 첫머리 반복", "args": ["fixtures/bad/KO-PARA-OPENER.md"], "planted": { "KO-PARA-OPENER": 1 }, "exit": 0 },
+    { "name": "고른 문장 길이", "args": ["fixtures/bad/KO-UNIFORM.md"], "planted": { "KO-UNIFORM": 1 }, "exit": 0 },
+    { "name": "흐림말", "args": ["fixtures/bad/KO-HEDGE.md"], "planted": { "KO-HEDGE": 1 }, "exit": 0 },
+    { "name": "길안내", "args": ["fixtures/bad/KO-SIGNPOST.md"], "planted": { "KO-SIGNPOST": 1 }, "exit": 0 },
+    { "name": "자문자답", "args": ["fixtures/bad/KO-RHETORICAL.md"], "planted": { "KO-RHETORICAL": 1 }, "exit": 0 },
+    { "name": "상투어", "args": ["fixtures/bad/KO-AI-VOCAB.md"], "planted": { "KO-AI-VOCAB": 1 }, "exit": 1 },
+    { "name": "번역 문형", "args": ["fixtures/bad/KO-TRANSLATIONESE.md"], "planted": { "KO-TRANSLATIONESE": 1 }, "exit": 0 },
+    { "name": "줄표", "args": ["fixtures/bad/KO-EM-DASH.md"], "planted": { "KO-EM-DASH": 1 }, "exit": 0 },
+    { "name": "뿐만 아니라", "args": ["fixtures/bad/KO-NOT-ONLY.md"], "planted": { "KO-NOT-ONLY": 1 }, "exit": 0 },
+    { "name": "필요가 있다", "args": ["fixtures/bad/KO-NEED-TO.md"], "planted": { "KO-NEED-TO": 1 }, "exit": 0 },
+    { "name": "화이트리스트 없이 돌린 맞는 예(후렴이 같은 문장으로 잡혀야 한다)", "args": ["fixtures/good/clean.md"], "planted": { "KO-DUP-SENT": 1 }, "exit": 1 },
+    { "name": "맞는 예(따옴표 안·근거 절·화이트리스트 후렴은 빼야 한다)", "args": ["--whitelist", "fixtures/good/whitelist.txt", "fixtures/good/clean.md"], "clean": "all", "exit": 0 }
+  ],
+  "sync": { "kind": "codes-mentioned", "list": ["--list"], "doc": "../references/patterns.md" }
+}

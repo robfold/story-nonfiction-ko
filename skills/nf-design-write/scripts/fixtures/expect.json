@@ -1,0 +1,12 @@
+{
+  "checker": "check.mjs",
+  "cases": [
+    { "name": "맞는 설계", "args": ["design", "fixtures/good-design.md"], "clean": "all", "exit": 0 },
+    { "name": "맞는 본문", "args": ["body", "fixtures/good-design.md", "fixtures/good-body.md"], "clean": "all", "exit": 0 },
+    { "name": "시원한 순간 표가 없다", "args": ["design", "fixtures/bad-no-payoff.md"], "planted": { "K-PAYOFF": 1 }, "exit": 1 },
+    { "name": "칸 빔·절 누락·출처 없음·독자 빔", "args": ["design", "fixtures/bad-payoff-cells.md"], "planted": { "K-PAYOFF": 3, "K-SOURCE": 1, "K-EMPTY": 1 }, "exit": 1 },
+    { "name": "같은 종류 셋 연속·목록 밖 종류·주장 되풀이", "args": ["design", "fixtures/bad-same-kind.md"], "planted": { "A-SAME-KIND": 1, "A-KIND": 1, "A-PAYOFF-ECHO": 1 }, "exit": 0 },
+    { "name": "설계 칸 복붙(절 표·시원한 순간 표)", "args": ["body", "fixtures/good-design.md", "fixtures/bad-body-copy.md"], "planted": { "K-COPY": 2 }, "exit": 1 }
+  ],
+  "sync": { "kind": "first-column", "list": ["kinds"], "doc": "../references/payoff.md", "heading": "종류" }
+}
